@@ -1,0 +1,151 @@
+# User Operations
+
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: {
+    id_expr: "auth.uid",
+    name: "New User",
+    email: "user@example.com",
+    role: "Member"
+  })
+}
+
+mutation UpdateUser($name: String!, $location: String) @auth(level: USER) {
+  user_update(key: { id_expr: "auth.uid" }, data: { name: $name, location: $location })
+}
+
+mutation DeleteUser @auth(level: USER) {
+  user_delete(key: { id_expr: "auth.uid" })
+}
+
+query GetUser @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) {
+    name email role location
+  }
+}
+
+query ListUsers @auth(level: USER) {
+  users {
+    name email role
+  }
+}
+
+# SolarSystem Operations
+
+mutation CreateSolarSystem($installationDate: Date!, $capacityKW: Float!) @auth(level: USER) {
+  solarSystem_insert(data: {
+    owner: { id_expr: "auth.uid" },
+    installationDate: $installationDate,
+    capacityKW: $capacityKW
+  })
+}
+
+mutation UpdateSolarSystem($id: UUID!, $status: String) @auth(level: USER) {
+  solarSystem_update(key: { id: $id }, data: { status: $status })
+}
+
+mutation DeleteSolarSystem($id: UUID!) @auth(level: USER) {
+  solarSystem_delete(key: { id: $id })
+}
+
+query GetSolarSystem($id: UUID!) @auth(level: USER) {
+  solarSystem(id: $id) {
+    capacityKW status installationDate
+  }
+}
+
+query ListMySolarSystems @auth(level: USER) {
+  solarSystems(where: { ownerId: { eq_expr: "auth.uid" } }) {
+    id capacityKW status
+  }
+}
+
+# EnergyLog Operations
+
+mutation CreateEnergyLog($systemId: UUID!, $date: Date!, $energyProducedKWh: Float!) @auth(level: USER) {
+  energyLog_insert(data: {
+    systemId: $systemId,
+    date: $date,
+    energyProducedKWh: $energyProducedKWh
+  })
+}
+
+mutation UpdateEnergyLog($id: UUID!, $energyConsumedKWh: Float) @auth(level: USER) {
+  energyLog_update(key: { id: $id }, data: { energyConsumedKWh: $energyConsumedKWh })
+}
+
+mutation DeleteEnergyLog($id: UUID!) @auth(level: USER) {
+  energyLog_delete(key: { id: $id })
+}
+
+query GetEnergyLog($id: UUID!) @auth(level: USER) {
+  energyLog(id: $id) {
+    date energyProducedKWh energyConsumedKWh
+  }
+}
+
+query ListEnergyLogs($systemId: UUID!) @auth(level: USER) {
+  energyLogs(where: { systemId: { eq: $systemId } }) {
+    date energyProducedKWh
+  }
+}
+
+# MaintenanceRequest Operations
+
+mutation CreateMaintenanceRequest($systemId: UUID!, $issueDescription: String) @auth(level: USER) {
+  maintenanceRequest_insert(data: {
+    systemId: $systemId,
+    requestDate_expr: "request.time",
+    status: "Pending",
+    issueDescription: $issueDescription
+  })
+}
+
+mutation UpdateMaintenanceRequest($id: UUID!, $status: String!) @auth(level: USER) {
+  maintenanceRequest_update(key: { id: $id }, data: { status: $status })
+}
+
+mutation DeleteMaintenanceRequest($id: UUID!) @auth(level: USER) {
+  maintenanceRequest_delete(key: { id: $id })
+}
+
+query GetMaintenanceRequest($id: UUID!) @auth(level: USER) {
+  maintenanceRequest(id: $id) {
+    status issueDescription requestDate
+  }
+}
+
+query ListMaintenanceRequests($systemId: UUID!) @auth(level: USER) {
+  maintenanceRequests(where: { systemId: { eq: $systemId } }) {
+    id status requestDate
+  }
+}
+
+# Alert Operations
+
+mutation CreateAlert($systemId: UUID!, $alertType: String!) @auth(level: USER) {
+  alert_insert(data: {
+    systemId: $systemId,
+    alertType: $alertType,
+    timestamp_expr: "request.time"
+  })
+}
+
+mutation MarkAlertAsRead($id: UUID!) @auth(level: USER) {
+  alert_update(key: { id: $id }, data: { isRead: true })
+}
+
+mutation DeleteAlert($id: UUID!) @auth(level: USER) {
+  alert_delete(key: { id: $id })
+}
+
+query GetAlert($id: UUID!) @auth(level: USER) {
+  alert(id: $id) {
+    alertType severityLevel isRead
+  }
+}
+
+query ListAlerts($systemId: UUID!) @auth(level: USER) {
+  alerts(where: { systemId: { eq: $systemId } }) {
+    id alertType severityLevel isRead
+  }
+}

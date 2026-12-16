@@ -1,0 +1,40 @@
+type User @table {
+  name: String!
+  email: String!
+  role: String!
+  phoneNumber: String
+  location: String
+}
+
+type SolarSystem @table {
+  owner: User!
+  installationDate: Date!
+  capacityKW: Float!
+  status: String
+  lastMaintenanceDate: Date
+}
+
+type EnergyLog @table {
+  system: SolarSystem!
+  date: Date!
+  energyProducedKWh: Float!
+  energyConsumedKWh: Float
+  efficiencyRate: Float
+}
+
+type MaintenanceRequest @table {
+  system: SolarSystem!
+  requestDate: Timestamp!
+  status: String!
+  technician: User
+  issueDescription: String
+  completionDate: Timestamp
+}
+
+type Alert @table {
+  system: SolarSystem!
+  alertType: String!
+  timestamp: Timestamp!
+  isRead: Boolean
+  severityLevel: String
+}

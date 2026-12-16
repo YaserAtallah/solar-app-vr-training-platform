@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ============================================================
+       helper: التحقق من أن المستخدم مسجل دخول
+       ============================================================ */
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    /* ============================================================
+       1. مجموعة: users
+       - يمكن للمستخدم قراءة وكتابة بياناته الخاصة فقط
+       - يمكن للمديرين القراءة للجميع
+       ============================================================ */
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+      allow read: if isAuthenticated() && getUserRole(request.auth.uid) == "admin";
+    }
+
+    /* ============================================================
+       2. مجموعة: technicians
+       - يمكن للفني قراءة وكتابة ملفه الشخصي فقط
+       - يمكن للجميع قراءة البيانات الأساسية (للعرض في السوق)
+       ============================================================ */
+    match /technicians/{techId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.auth.uid == techId;
+    }
+
+    /* ============================================================
+       3. مجموعة: solar_calculations
+       - فقط صاحب الحساب يمكنه قراءة وكتابة حساباته
+       ============================================================ */
+    match /solar_calculations/{calcId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == resource.data.userId;
+      allow create: if isAuthenticated() && request.auth.uid == request.resource.data.userId;
+    }
+
+    /* ============================================================
+       4. مجموعة: quotes (عروض الأسعار)
+       - العميل والفني المعني يمكنهم القراءة
+       - فقط العميل يمكنه إنشاء طلب جديد
+       - العميل والفني يمكنهم التحديث حسب الحالة
+       ============================================================ */
+    match /quotes/{quoteId} {
+      allow read: if isAuthenticated() && 
+        (request.auth.uid == resource.data.userId || 
+         request.auth.uid == resource.data.technicianId);
+      allow create: if isAuthenticated() && 
+        request.auth.uid == request.resource.data.userId &&
+        request.resource.data.status == "pending";
+      allow update: if isAuthenticated() && 
+        (request.auth.uid == resource.data.userId || 
+         request.auth.uid == resource.data.technicianId);
+      allow delete: if false; // لا يمكن الحذف، فقط تغيير الحالة
+    }
+
+    /* ============================================================
+       5. مجموعة: vr_sessions (جلسات الواقع الافتراضي)
+       - فقط صاحب الجلسة يمكنه القراءة والكتابة
+       ============================================================ */
+    match /vr_sessions/{sessionId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == resource.data.userId;
+      allow create: if isAuthenticated() && request.auth.uid == request.resource.data.userId;
+    }
+
+    /* ============================================================
+       6. مجموعة: visual_identity (الهوية البصرية)
+       - القراءة للجميع، الكتابة للمديرين فقط
+       ============================================================ */
+    match /visual_identity/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && getUserRole(request.auth.uid) == "admin";
+    }
+
+    /* ============================================================
+       دوال مساعدة داخل القواعد
+       ============================================================ */
+    function getUserRole(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.role;
+    }
+  }
+}

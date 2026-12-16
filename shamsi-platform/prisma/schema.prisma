@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  USER
+  TECHNICIAN
+  TRAINEE
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum Currency {
+  USD
+  ILS
+  JOD
+}
+
+enum QuoteRequestStatus {
+  OPEN
+  IN_PROGRESS
+  CLOSED
+  CANCELLED
+}
+
+enum QuoteStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+model User {
+  id          String     @id @default(cuid()) @db.VarChar(30)
+  firebaseUid String?    @unique @db.VarChar(128)
+  email       String     @unique @db.VarChar(191)
+  name        String     @db.VarChar(160)
+  phone       String?    @db.VarChar(32)
+  city        String?    @db.VarChar(100)
+  role        Role       @default(USER)
+  status      UserStatus @default(ACTIVE)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  technicianProfile TechnicianProfile?
+  devices           Device[]
+  solarCalculations SolarCalculation[]
+  quoteRequests     QuoteRequest[] @relation("RequestOwner")
+  receivedQuotes    Quote[]        @relation("TechnicianQuotes")
+  vrSessions        VRSession[]
+  auditLogs         AuditLog[]
+
+  @@index([role, status])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model TechnicianProfile {
+  id               String   @id @default(cuid()) @db.VarChar(30)
+  userId           String   @unique @db.VarChar(30)
+  qualifications   Json
+  rating           Float    @default(0)
+  ratingCount      Int      @default(0)
+  availability     Boolean  @default(true)
+  experienceYears  Int      @default(0)
+  services         Json
+  contactFiles     Json
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([availability, rating])
+  @@map("technicians")
+}
+
+model Device {
+  id          String   @id @default(cuid()) @db.VarChar(30)
+  name        String   @db.VarChar(120)
+  watts       Float
+  quantity    Int      @default(1)
+  hours       Float
+  dailyWh     Float
+  createdById String?  @db.VarChar(30)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([name])
+  @@map("devices")
+}
+
+model SolarCalculation {
+  id               String   @id @default(cuid()) @db.VarChar(30)
+  userId           String   @db.VarChar(30)
+  dailyWh          Float
+  monthlyWh        Float
+  systemSizeKW     Float
+  panelCount       Int
+  inverterCapacity Float
+  batteryCapacity  Float
+  estimatedCost    Float
+  currency         Currency @default(USD)
+  devices          Json
+  createdAt        DateTime @default(now())
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quoteRequests QuoteRequest[]
+
+  @@index([userId, createdAt])
+  @@map("solar_calculations")
+}
+
+model QuoteRequest {
+  id                 String             @id @default(cuid()) @db.VarChar(30)
+  userId             String             @db.VarChar(30)
+  solarCalculationId String?            @db.VarChar(30)
+  title              String             @db.VarChar(180)
+  description        String?            @db.Text
+  systemSizeKW       Float
+  city               String?            @db.VarChar(100)
+  status             QuoteRequestStatus @default(OPEN)
+  desiredDate        DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user             User              @relation("RequestOwner", fields: [userId], references: [id], onDelete: Cascade)
+  solarCalculation SolarCalculation? @relation(fields: [solarCalculationId], references: [id], onDelete: SetNull)
+  quotes           Quote[]
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+  @@index([city, status])
+  @@map("quote_requests")
+}
+
+model Quote {
+  id                   String      @id @default(cuid()) @db.VarChar(30)
+  requestId            String      @db.VarChar(30)
+  technicianId         String      @db.VarChar(30)
+  price                Float
+  currency             Currency    @default(USD)
+  warrantyMonths       Int         @default(0)
+  installationIncluded Boolean     @default(false)
+  notes                String?     @db.Text
+  status               QuoteStatus @default(PENDING)
+  clientRating         Float?
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+
+  request    QuoteRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  technician User         @relation("TechnicianQuotes", fields: [technicianId], references: [id], onDelete: Cascade)
+
+  @@unique([requestId, technicianId])
+  @@index([technicianId, status, createdAt])
+  @@index([requestId, status])
+  @@map("quotes")
+}
+
+model VRSession {
+  id                     String   @id @default(cuid()) @db.VarChar(30)
+  userId                 String   @db.VarChar(30)
+  panelCount             Int      @default(0)
+  panelPositions         Json
+  efficiencyScore        Float    @default(0)
+  shadowHits             Int      @default(0)
+  sessionDurationMinutes Int      @default(0)
+  completed              Boolean  @default(false)
+  interactions           Json?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("vr_sessions")
+}
+
+model VisualIdentity {
+  id             String   @id @default("default") @db.VarChar(30)
+  primaryColor   String   @default("#eab308") @db.VarChar(7)
+  secondaryColor String   @default("#1e40af") @db.VarChar(7)
+  logoUrl        String   @default("") @db.VarChar(500)
+  fontFamily     String   @default("Tajawal, sans-serif") @db.VarChar(160)
+  updatedAt      DateTime @updatedAt
+
+  @@map("visual_identity")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid()) @db.VarChar(30)
+  actorId   String?  @db.VarChar(30)
+  action    String   @db.VarChar(80)
+  entity    String   @db.VarChar(80)
+  entityId  String?  @db.VarChar(80)
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([entity, entityId])
+  @@map("audit_logs")
+}

@@ -1,0 +1,223 @@
+================================================================================
+ملف الحزم المطلوبة (NPM Packages) لمشروع "شَمْسِي — Solar App & VR Training Platform"
+الغرض: توثيق جميع الحزم المطلوبة للتطبيق، الغرض من كل واحدة باختصار، وكيفية
+        تطبيقها واستخدامها خلال فترة التطوير.
+اللغة: العربية
+================================================================================
+
+--------------------------------------------------------------------------------
+الجزء الأول: الحزم المثبتة حالياً في package.json (Dependencies)
+--------------------------------------------------------------------------------
+
+1) next (الإصدار: 14.1.0)
+   - الغرض: إطار عمل React للبناء الحديث للويب. يوفر التوجيه (Routing)، صفحات الـ
+     Server-Side Rendering (SSR) و Static Site Generation (SSG)، مسارات API، و
+     App Router المستخدم في المجلد src/app.
+   - كيف تُستخدم في التطوير:宁都页面 تُنشأ داخل src/app كملفات page.tsx و layout.tsx.
+     أمر التشغيل للتطوير: npm run dev (ي запусك خادم التطوير على المنفذ 3000).
+   - أمر التثبيت: npm install next@14.1.0
+
+2) react (الإصدار: ^18.2.0)
+   - الغرض: مكتبة بناء واجهات المستخدم (UI) باستخدام المكونات (Components) والـ Hooks.
+   - كيف تُستخدم: المكونات تُكتب بـ TypeScript/TSX (مثلاً: VRScene.tsx، Navbar.tsx).
+     تُستخدم مع "use client" للمكونات التي تحتاج تفاعلاً من العميل.
+   - أمر التثبيت: npm install react@^18.2.0
+
+3) react-dom (الإصدار: ^18.2.0)
+   - الغرض: الربط بين React و DOM المتصفح لعرض المكونات في页面 الويب.
+   - كيف تُستخدم: تُستخدم في main entry (مثلاً layout.tsx أو page raíz) لعرض التطبيق.
+   - أمر التثبيت: npm install react-dom@^18.2.0
+
+4) firebase (الإصدار: ^10.14.1)
+   - الغرض: SDK عميل Firebase للمتصفح. يوفر المصادقة (Auth)، قاعدة بيانات Firestore،
+     التخزين (Storage)، وغيرها من خدمات Firebase من جانب المتصفح.
+   - كيف تُستخدم: تُ設定 في src/lib/firebase.ts وتُستورد في المكونات/client components
+     للتسجيل، تسجيل الدخول، وقراءة/كتابة البيانات من Firestore.
+   - أمر التثبيت: npm install firebase@^10.14.1
+
+5) firebase-admin (الإصدار: ^12.0.0)
+   - الغرض: SDK خادم Firebase (Node.js). يُستخدم في الجانب السيرفر (Server Side) بصلاحيات
+     أدمن (مثلاً في الـ Middleware أو API Routes) للتحقق من التوكنات وإدارة المستخدمين.
+   - كيف تُستخدم: تُ設定 في src/lib/firebaseAdmin.ts وتُستدعى في الدوال السيرفرية فقط
+     (ليست في مكونات العميل "use client").
+   - أمر التثبيت: npm install firebase-admin@^12.0.0
+
+6) @dataconnect/generated (file: src/dataconnect-generated)
+   - الغرض: أكواد TypeScript مولدة تلقائياً من Firebase Data Connect (الجانب العميل).
+     تحتوي على أنواع البيانات والدوال لاستعلام وتعديل بيانات Data Connect من الواجهة الأمامية.
+   - كيف تُستخدم: تُستورد الدوال والمولّدات من هذا الحزمة في مكونات React لاستدعاء
+     كويريات (Queries) وموتشنز (Mutations) الخاصة بـ Data Connect.
+   - أمر التثبيت: يُثبت تلقائياً كملف محلي (file:) ولا يحتاج أمر npm منفصل.
+
+7) @dataconnect/admin-generated (file: src/dataconnect-admin-generated)
+   - الغرض: أكواد TypeScript مولدة تلقائياً من Firebase Data Connect (الجانب أدمن/سيرفر).
+   - كيف تُستخدم: تُستخدم في المسارات السيرفرية (Server Actions / API Routes) التي تحتاج
+     صلاحيات أدمن للتعامل مع Data Connect.
+   - أمر التثبيت: يُثبت تلقائياً كملف محلي (file:).
+
+8) three (الإصدار: ^0.160.0)
+   - الغرض: مكتبة ثلاثية الأبعاد (3D) تعتمد على WebGL لرسم المشاهد، الأشكال، الإضاءة، والكاميرات.
+   - كيف تُستخدم: تُستخدم في src/components/VRScene.tsx لإنشاء escena ثلاثية الأبعاد
+     (سطح، خزان مياه، أضواء، لوح شمسي). تُحمل النماذج عبر GLTFLoader من المجلد public/models.
+   - أمر التثبيت: npm install three@^0.160.0
+
+9) @react-three/fiber (الإصدار: ^8.15.0)
+   - الغرض: محول (Renderer) يربط بين React و مكتبة three. يسمح بكتابة مشاهد Three.js
+     كمكونات React واستخدام Hooks مثل useFrame و useThree.
+   - كيف تُستخدم: تُستخدم كغليف <Canvas> حول المكونات الثلاثية في VRScene.tsx.
+   - أمر التثبيت: npm install @react-three/fiber@^8.15.0
+
+10) @react-three/drei (الإصدار: ^9.90.0)
+    - الغرض: مجموعة أدوات ومساعدات (Utilities و Abstractions) لـ @react-three/fiber،
+        مثل الكاميرات، التحكم بالمشهد، العروض الجاهزة، والمكونات المساعدة ثلاثية الأبعاد.
+    - كيف تُستخدم: تُستورد مكونات مثل <OrbitControls>، <Stats>، إلخ، داخل مشهد VR Scene
+        لتسهيل التفاعل والتنقل في النموذج الثلاثي.
+    - أمر التثبيت: npm install @react-three/drei@^9.90.0
+
+11) zod (الإصدار: ^4.6.7)
+    - الغرض: مكتبة للتحقق من صحة البيانات (Schema Validation) وتحديد أنواع TypeScript
+        بناءً على مخططات (Schemas) تُكتب في الكود.
+    - كيف تُستخدم: تُستخدم في src/lib/validations.ts و src/lib/firestoreSchema.ts لتحديد
+        صيغ البيانات المتوقعة (مثلاً نموذج المستخدم، بيانات الحاسبة الشمسية) والتحقق منها
+        قبل حفظها في Firestore أو إرسالها للواجهة الأمامية.
+    - أمر التثبيت: npm install zod@^4.6.7
+
+--------------------------------------------------------------------------------
+الجزء الثاني: حزم التطوير (DevDependencies)
+--------------------------------------------------------------------------------
+
+12) typescript (الإصدار: ^5.3.3)
+    - الغرض: لغة برمجة تضيف.types (أنواع) إلى JavaScript لكشف الأخطاء قبل التشغيل.
+    - كيف تُستخدم: جميع ملفات المشروع تُكتب بـ .ts أو .tsx. تُشغّل الفحوصات عبر
+        npm run build أو إعدادات tsconfig.json.
+    - أمر التثبيت: npm install -D typescript@^5.3.3
+
+13) @types/react و @types/react-dom و @types/node
+    - الغرض: تعريفات الأنواع (Type Definitions) لمكتبات React و Node.js حتى تفهمها TypeScript.
+    - كيف تُستخدم: تُستورد تلقائياً عند استخدام react / react-dom / node في الكود.
+    - أمر التثبيت: npm install -D @types/react @types/react-dom @types/node
+
+14) tailwindcss (الإصدار: ^3.4.1)
+    - الغرض: إطار عمل CSS يعتمد على الفئات الهندسية (Utility-First CSS) لتنسيق واجهة
+        المستخدم بسرعة دون كتابة ملفات CSS منفصلة لكل componente.
+    - كيف تُستخدم: تُكتب الفئات مباشرة في JSX مثل className="p-4 bg-blue-500 text-white".
+    - الإعداد موجود في tailwind.config.ts و postcss.config.js.
+    - أمر التثبيت: npm install -D tailwindcss@^3.4.1
+
+15) postcss (الإصدار: ^8.4.35)
+    - الغرض: معالج CSS يحول ويحسن كود CSS (مثل إضافة بادئات المتصفحات، ضغط الكود).
+    - كيف تُستخدم: يُشغّل تلقائياً من قبل Tailwind و Next.js أثناء البناء. الإعداد في postcss.config.js.
+    - أمر التثبيت: npm install -D postcss@^8.4.35
+
+16) autoprefixer (الإصدار: ^10.4.17)
+    - الغرض: إضافة لـ PostCSS تضيف بادئات المتصفحات (-webkit-, -moz-, إلخ) تلقائياً
+        لضمان عمل CSS على جميع المتصفحات.
+    - كيف تُستخدم: يُفعل في postcss.config.js ولا يحتاج تدخل يدوي أثناء التطوير.
+    - أمر التثبيت: npm install -D autoprefixer@^10.4.17
+
+17) eslint (الإصدار: ^8.56.0)
+    - الغرض: أداة لفحص جودة الكود (Linting) وكشف الأخطاء البرمجية والأسلوب غير المتسق.
+    - كيف تُستخدم: تُشغّل عبر npm run lint لفحص المشروع وإظهار التنبيهات والأخطاء.
+    - أمر التثبيت: npm install -D eslint@^8.56.0
+
+18) eslint-config-next (الإصدار: 14.1.0)
+    - الغرض: إعدادات ESLint جاهزة خاصة بإطار Next.js لضمان التوافق مع أفضل ممارسات Next.
+    - كيف تُستخدم: تُستخدم في ملف .eslintrc (أو إعدادات ESLint في package.json).
+    - أمر التثبيت: npm install -D eslint-config-next@14.1.0
+
+--------------------------------------------------------------------------------
+الجزء الثالث: حزم مقترحة إضافية (Optional / Recommended)
+--------------------------------------------------------------------------------
+ملاحظة: هذه الحزم ليست مثبتة حالياً، لكن يُنصح بتثبيتها عند الحاجة أثناء الت desenvolvimento
+لإكمال ميزات واجهة المستخدم وإدارة الحالة والإشعارات.
+
+19) lucide-react (أيقونات)
+    - الغرض: مكتبة أيقونات مفتوحة المصدر متوافقة مع React و Tailwind.
+    - الاستخدام: استيراد أيقونة واستخدامها كمكون React، مثال: <Home className="w-5 h-5" />.
+    - أمر التثبيت: npm install lucide-react
+
+20) framer-motion (حركات وانتقالات)
+    - الغرض: إضافة حركات وأوقات (Animations) سلسة للمكونات React.
+    - الاستخدام: تغليف المكون بـ <motion.div> وتحديد خصائص مثل animate و transition.
+    - أمر التثبيت: npm install framer-motion
+
+21) clsx + tailwind-merge (دمج فئات Tailwind)
+    - الغرض: دمج فئات CSS conditionally وتجنب تداخل الفئات المتضاربة في Tailwind.
+    - الاستخدام: clsx("btn", isActive && "btn-active") و twMerge() لإزالة التكرار.
+    - أمر التثبيت: npm install clsx tailwind-merge
+
+22) react-hook-form + @hookform/resolvers + zod (نماذج وتحقق)
+    - الغرض: بناء النماذج (Forms) بسهولة مع التحقق من صحة البيانات باستخدام Zod.
+    - الاستخدام: useForm({ resolver: zodResolver(schema) }) داخل مكون النموذج.
+    - أمر التثبيت: npm install react-hook-form @hookform/resolvers
+
+23) sonner أو react-hot-toast (إشعارات منبثقة / Toast)
+    - الغرض: عرض إشعارات ناجحة/خطأ للمستخدم بشكل منبثاق وجذاب.
+    - الاستخدام: toast.success("تم الحفظ بنجاح") أو toast.error("حدث خطأ").
+    - أمر التثبيت: npm install sonner   (أو npm install react-hot-toast)
+
+24) date-fns (التعامل مع التواريخ)
+    - الغرض: مكتبة دالة خفيفة لمعالجة وتنسيق التواريخ والأوقات في JavaScript.
+    - الاستخدام: format(new Date(), "yyyy-MM-dd") لعرض التاريخ بالصيغة المطلوبة.
+    - أمر التثبيت: npm install date-fns
+
+25) zustand (إدارة الحالة العالمية)
+    - الغرض: إدارة حالة التطبيق (Global State) ببساطة وبدون تعقيد مقارنة بـ Redux.
+    - الاستخدام: create(set => ({ user: null, setUser: (u) => set({ user: u }) })).
+    - أمر التثبيت: npm install zustand
+
+26) axios (طلبات HTTP خارج Firebase)
+    - الغرض: مكتبة لإرسال طلبات HTTP إلى واجهات برمجية خارجية (REST APIs) إذا احتاج التطبيق
+        بيانات من مصدر خارج Firebase.
+    - الاستخدام: axios.get("https://api.example.com/data") مع interceptor للتوكن.
+    - أمر التثبيت: npm install axios
+
+--------------------------------------------------------------------------------
+الجزء الرابع: أوامر التثبيت الموحدة (Install Commands)
+--------------------------------------------------------------------------------
+
+# لتثبيت جميع الحزم الأساسية (المثبتة حالياً):
+npm install
+
+# لتثبيت حزم التطوير:
+npm install -D typescript @types/react @types/react-dom @types/node \
+               tailwindcss postcss autoprefixer \
+               eslint eslint-config-next
+
+# لتثبيت الحزم المقترحة إضافياً (اختياري):
+npm install lucide-react framer-motion clsx tailwind-merge \
+            react-hook-form @hookform/resolvers sonner date-fns zustand axios
+
+--------------------------------------------------------------------------------
+الجزء الخامس: ملخص سريع لكيفية التطبيق خلال التطوير
+--------------------------------------------------------------------------------
+
+1. ابدأ بتشغيل المشروع في وضع التطوير:
+   npm run dev
+   ثم افتح المتصفح على: http://localhost:3000
+
+2. لبناء واجهة المستخدم: استخدم Tailwind classes مباشرة في ملفات .tsx داخل src/components و src/app.
+
+3. للتعامل مع Firebase (المصادقة والقاعدة):
+   - العميل: src/lib/firebase.ts
+   - السيرفر/أدمن: src/lib/firebaseAdmin.ts
+   - بيانات Data Connect: من المجلدات src/dataconnect-generated و src/dataconnect-admin-generated
+
+4. للمشهد ثلاثي الأبعاد (VR):
+   src/components/VRScene.tsx يحتوي على <Canvas> من @react-three/fiber.
+   النماذج ثلاثية الأبعاد تُوضع في المجلد public/models وتُحمل عبر GLTFLoader.
+
+5. للتحقق من صحة البيانات قبل الحفظ:
+   اكتب مخططات Zod في src/lib/validations.ts وتحقق من البيانات باستخدام schema.parse(data).
+
+6. لفحص جودة الكود قبل رفعه:
+   npm run lint
+
+7. للبناء النهائي للإنتاج:
+   npm run build
+
+--------------------------------------------------------------------------------
+ملاحظة مهمة:
+- لا تحذف node_modules أو package-lock.json إلا إذا كنت تخطط لإعادة التثبيت من الصفر.
+- أي حزمة جديدة تُضاف يجب توثيقها في هذا الملف texte.txt لتسهيل فهم الفريق لها.
+================================================================================
