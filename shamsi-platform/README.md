@@ -1,78 +1,57 @@
 # شَمْسِي — Solar App & VR Training Platform
 
-منصة تقدير الطاقة الشمسية وسوق عروض الأسعار ومختبر التدريب الافتراضي (3D/VR) — مشروع تخرج، الكلية الجامعية للعلوم التطبيقية - غزة (UCAS).
+![Shamsi Logo](https://via.placeholder.com/150) <!-- Replace with actual logo -->
 
-## فريق العمل
-- **ياسر عطا الله** — مدير المشروع والتطوير الكامل (Full Stack)
-- **مصعب أبو صافي** — النظم والتطوير الخلفي (Backend & Systems)
-- **محمد الحلاق** — النمذجة ثلاثية الأبعاد والواقع الافتراضي (3D/VR & Blender)
+شَمْسِي هو منصة شاملة لإدارة الطاقة الشمسية وتدريب الفنيين باستخدام الواقع الافتراضي (VR). تم تطوير المشروع كعمل تخرج من الجامعة الجامعية للعلوم التطبيقية - غزة (UCAS).
 
-## بطاقة التقنية (مشروع واحد موحد)
+## 📦 ميزات التطبيق
+
+### 🌞 حاسبة الأحمال الشمسية
+- حساب استهلاك الطاقة اليومي والشهري
+- تحديد حجم النظام الشمسي المطلوب (كيلوواط)
+- عدد الألواح الشمسية المطلوبة
+
+### 🛠 لوحة التحكم الإدارية
+- إدارة المستخدمين (مستخدمين، فنيين، مدراء)
+- إدارة الأجهزة المنزلية (القدرة، الكمية، ساعات التشغيل)
+- إدارة عروض الأسعار (عرض، تعديل، حذف)
+- تقارير وإحصائيات
+
+### 🕶 مختبر التدريب الافتراضي (VR)
+- نموذج ثلاثي الأبعاد للأنظمة الشمسية
+- تفاعل تفاعلي مع الألواح الشمسية
+- تدريب على التركيب والصيانة
+
+### 📊 واجهة المستخدم
+- دعم كامل للغة العربية (RTL)
+- تصميم متجاوب (Responsive)
+- واجهة بديهية وسهلة الاستخدام
+
+## 🛠 التقنيات المستخدمة
+
 | الطبقة | التقنية |
 |--------|---------|
-| واجهة أمامية + خلفية | **Next.js 14 (App Router)** |
-| واجهة أنماط | **Tailwind CSS** |
-| قاعدة بيانات ومصادقة | **Firebase** (Firestore + Auth) |
-| ثلاثي أبعاد / VR | **Three.js + WebGL + WebXR** |
-| نمذجة ثلاثية الأبعاد | **Blender** |
-| تصميم واجهات | **Figma** |
+| واجهة أمامية | Next.js 14 (App Router), React 18 |
+| واجهة أنماط | Tailwind CSS |
+| قاعدة بيانات | Firebase (Firestore + Auth) |
+| قاعدة بيانات MySQL | Prisma 7 + MariaDB |
+| ثلاثي أبعاد / VR | Three.js, React-Three-Fiber, React-Three-Drei |
+| التحقق من الهوية | Zod |
 
-## هيكل المشروع (مشروع واحد — يُشغل من مكان واحد)
-```
-shamsi-platform/
-├── src/
-│   ├── app/                 # صفحات Next.js (App Router)
-│   │   ├── page.tsx         # الرئيسية
-│   │   ├── layout.tsx       # التخطيط العام + AuthProvider
-│   │   ├── globals.css      # أنماط عامة + Tailwind
-│   │   ├── login/           # تسجيل الدخول
-│   │   ├── register/        # إنشاء حساب
-│   │   ├── dashboard/       # لوحة التحكم
-│   │   ├── calculator/      # حاسبة الأحمال
-│   │   ├── marketplace/     # سوق العروض
-│   │   └── vr-lab/          # المختبر الافتراضي
-│   │   └── api/             # خلفية موحدة (Next.js API Routes)
-│   │       ├── auth/register/route.ts
-│   │       ├── auth/login/route.ts
-│   │       ├── auth/me/route.ts
-│   │       ├── quotes/route.ts
-│   │       └── calculator/route.ts
-│   ├── components/          # مكونات واجهة أمامية
-│   │   ├── Navbar.tsx
-│   │   ├── SolarCalculator.tsx
-│   │   ├── VRScene.tsx
-│   │   └── ui/Button.tsx
-│   ├── contexts/AuthContext.tsx   # سياق المصادقة (Firebase Client)
-│   ├── lib/firebase.ts   # إعداد Firebase للعميل (المتصفح)
-│   ├── lib/firebaseAdmin.ts # إعداد Firebase Admin للخادم (API Routes)
-│   └── types/index.ts    # أنواع البيانات (User, Quote, SolarCalculation, VRSession)
-├── blender/                # نماذج ثلاثية الأبعاد
-├── docs/API.md            # توثيق واجهة برمجة التطبيقات
-├── project-mgmt/          # ملفات إدارة المشروع (Trello، مخاطر، مراحل)
-├── package.json           # تعريف التبعيات الموحد
-├── next.config.js         # إعداد Next.js
-├── tailwind.config.ts     # إعداد Tailwind
-├── tsconfig.json          # إعداد TypeScript
-├── postcss.config.js      # إعداد PostCSS
-├── .env.example           # متغيرات البيئة (Firebase Client + Admin)
-├── .gitignore             # تجاهل node_modules، .env، serviceAccountKey.json
-└── README.md
-```
-
-## 빠른 بدء التشغيل (من مكان واحد)
+## 🚀 بدء التشغيل
 
 ```bash
 # 1. الدخول إلى مجلد المشروع
 cd "D:\Final\shamsi-platform"
 
-# 2. تثبيت التبعيات (مرة واحدة للمشروع بأكمله)
+# 2. تثبيت التبعيات
 npm install
 
-# 3. نسخ ملف متغيرات البيئة وتعديله
+# 3. نسخ ملف متغيرات البيئة وتعديلها
 cp .env.example .env
 # أضِع إعدادات Firebase في ملف .env
 
-# 4. تشغيل المشروع (الواجهة الأمامية + الخلفية معاً)
+# 4. تشغيل المشروع
 npm run dev
 ```
 
@@ -80,16 +59,8 @@ npm run dev
 - التطبيق يعمل على: `http://localhost:3000`
 - مسارات API الخلفية تعمل على نفس المنفذ تحت: `http://localhost:3000/api/...`
 
-### مثال على مسارات API المتاحة
-| المسار | الطريقة | الغرض |
-|--------|--------|-------|
-| `/api/auth/register` | POST | إنشاء مستخدم جديد |
-| `/api/auth/login` | POST | التحقق من توثيق الدخول |
-| `/api/auth/me` | GET | بيانات المستخدم الحالي |
-| `/api/quotes` | GET/POST | عروض الأسعار |
-| `/api/calculator` | GET/POST | حفظ وجلب حسابات الأحمال |
+## 🔐 إعداد Firebase
 
-## إعداد Firebase (إجباري قبل التشغيل)
 1. ادخل إلى [Firebase Console](https://console.firebase.google.com/)
 2. أنشئ مشروعاً جديداً وسمّه `shamsi`
 3. فعّل **Authentication** (البريد الإلكتروني/كلمة المرور)
@@ -97,8 +68,36 @@ npm run dev
 5. أضف تطبيق ويب وانسخ إعدادات `firebaseConfig` إلى ملف `.env`
 6. حمّل ملف `serviceAccountKey.json` من إعدادات المشروع > حسابات الخدمة، وضعه في جذر المشروع (مIgnore من Git)
 
-## مراحل التسليم (الأسبوع 1 إلى 10)
-راجع ملف `project-mgmt/` للجدول الكامل ومهام Trello.
+## 📂 هيكل المشروع
 
-## الترخيص
+```
+shamsi-platform/
+├── src/
+│   ├── app/                 # صفحات Next.js (App Router)
+│   ├── components/          # مكونات واجهة أمامية
+│   ├── lib/                 # مكتبات ووظائف مساعدة
+│   ├── types/               # أنواع البيانات
+│   └── generated/prisma/    # نماذج Prisma
+├── docs/                    # وثائق المشروع
+├── blender/                 # نماذج ثلاثية الأبعاد
+├── public/                  # ملفات ثابتة
+└── scripts/                 # سكريبتات التشغيل
+```
+
+## 📄 توثيق واجهة برمجة التطبيقات (API)
+
+- [API Documentation](docs/API.md)
+
+## 🧪 اختبارات التطبيق
+
+- [QA Audit Report](SHAMS_FULL_QA_AUDIT.md)
+
+## 🤝 الفريق
+
+- **ياسر عطا الله** — مدير المشروع والتطوير الكامل (Full Stack)
+- **مصعب أبو صافي** — النظم والتطوير الخلفي (Backend & Systems)
+- **محمد الحلاق** — النمذجة ثلاثية الأبعاد والواقع الافتراضي (3D/VR & Blender)
+
+## 📜 الترخيص
+
 مشروع تخرج أكاديمي — UCAS غزة.
