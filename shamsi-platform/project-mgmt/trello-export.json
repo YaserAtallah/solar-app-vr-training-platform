@@ -1,0 +1,67 @@
+{
+  "exported": "2026-12-18",
+  "board": {
+    "name": "☀️ شَمْسِي — Solar App & VR Training Platform (مشروع التخرج)",
+    "shortLink": "lz53zQJh",
+    "workspaceAri": "ari:cloud:trello::workspace/6b1eceda4e969538a6a5b0f7",
+    "boardAri": "ari:cloud:trello::board/workspace/6b1eceda4e969538a6a5b0f7/6b1ed08aedbc0374f2b86aa3"
+  },
+  "lists": {
+    "specs": "📌 المرجع والمخاطر والتسليم (Specs)",
+    "todo": "📋 جاهز للبدء — الأسابيع 1-2 (To Do)",
+    "backlog": "🗂️ التطوير الأساسي — الأسابيع 3-6 (Dev Backlog)",
+    "qa": "🔗 التكامل والاختبار والتسليم — الأسابيع 7-10 (Integration & QA)",
+    "done": "✅ مكتمل (Done)"
+  },
+  "criticalPaths": {
+    "cp1": {
+      "label": "المسار الحرج 1 (55 يوماً)",
+      "wbs": ["WBS-01", "WBS-04", "WBS-05", "WBS-08", "WBS-09", "WBS-20", "WBS-22", "WBS-25", "WBS-27"]
+    },
+    "cp2": {
+      "label": "المسار الحرج 2 (35 يوماً — VR)",
+      "wbs": ["WBS-01", "WBS-12", "WBS-14", "WBS-21", "WBS-23"]
+    },
+    "cp3": {
+      "label": "المسار الحرج 3 (25 يوماً — السوق)",
+      "wbs": ["WBS-01", "WBS-03", "WBS-18", "WBS-19"]
+    }
+  },
+  "cards": [
+    {"id": "WBS-01", "name": "إطلاق المشروع والتخطيط (Kickoff & Planning)", "week": "W1", "durationDays": 3, "owner": "ياسر", "priority": null, "criticalPath": [1], "list": "todo", "dueUtc": "2026-12-15T15:00:00.000Z", "checklist": {"total": 3, "complete": 2}, "result": "بيئة العمل جاهزة ومتطلبات المشروع موثقة بالكامل (هدف الإنجاز الأسبوعي: 10%)"},
+    {"id": "WBS-02", "name": "تصميم UI/UX في Figma", "week": "W1–W2", "durationDays": 5, "owner": "ياسر / محمد", "priority": null, "criticalPath": [], "list": "todo", "after": "WBS-01", "dueUtc": "2026-12-20T09:00:00.000Z"},
+    {"id": "WBS-03", "name": "الهوية البصرية للمنصة (FR-07)", "week": "W2", "durationDays": 7, "owner": "ياسر", "priority": null, "criticalPath": [3], "list": "todo", "after": "WBS-01", "dueUtc": "2026-12-24T09:00:00.000Z"},
+    {"id": "WBS-04", "name": "تصميم قاعدة البيانات وإعدادها (ERD & MySQL)", "week": "W2", "durationDays": 5, "owner": "محمد (بالتنسيق مع مصعب)", "priority": null, "criticalPath": [1], "list": "backlog", "after": "WBS-01", "dueUtc": "2026-12-24T09:00:00.000Z", "result": "مخطط ERD معتمد وقاعدة البيانات جاهزة مع عقود الـ APIs (للوقاية من R-02 و R-03)", "note": "العنوان يذكر MySQL/Prisma بينما قرار الفريق المعتمد هو Firebase Auth + Cloud Firestore — قرار مفتوح، يُعالج في risk-register R-07."},
+    {"id": "WBS-05", "name": "API حسابات المستخدم والمصادقة (FR-02 & FR-04)", "week": "W3–W4", "durationDays": 7, "owner": "مصعب", "priority": null, "criticalPath": [1], "list": "backlog", "after": "WBS-01", "dueUtc": "2027-01-04T09:00:00.000Z"},
+    {"id": "WBS-06", "name": "API السوق الإلكتروني للأجهزة والعروض (FR-03)", "week": "W3–W4", "durationDays": 9, "owner": "مصعب", "priority": null, "criticalPath": [], "list": "backlog", "after": "WBS-05", "dueUtc": "2027-01-07T09:00:00.000Z"},
+    {"id": "WBS-07", "name": "API حاسبة الأحمال الشمسية (FR-01)", "week": "W3–W4", "durationDays": 3, "owner": "ياسر", "priority": null, "criticalPath": [], "list": "backlog", "after": "WBS-01", "dueUtc": "2027-01-03T09:00:00.000Z", "result": "APIs جاهزة لاستقبال الأجهزة وحساب الاستهلاك اليومي/الشهري وحفظ سجل solar_calculations"},
+    {"id": "WBS-08", "name": "تجهيز React والصفحة الرئيسية (FR-06)", "week": "W3", "durationDays": 3, "owner": "ياسر", "priority": null, "criticalPath": [1], "list": "backlog", "after": "WBS-01", "dueUtc": "2026-12-30T09:00:00.000Z"},
+    {"id": "WBS-09", "name": "بناء الواجهة الكاملة للمنصة", "week": "W4–W5", "durationDays": 7, "owner": "ياسر", "priority": null, "criticalPath": [1], "list": "backlog", "after": "WBS-08", "dueUtc": "2027-01-14T09:00:00.000Z"},
+    {"id": "WBS-10", "name": "لوحة تحكم الحساب (FR-04)", "week": "W4–W5", "durationDays": 5, "owner": "مصعب", "priority": "Should Have", "criticalPath": [], "list": "backlog", "after": "WBS-05", "dueUtc": "2027-01-12T09:00:00.000Z"},
+    {"id": "WBS-11", "name": "واجهة السوق الإلكتروني (FR-03)", "week": "W4–W5", "durationDays": 5, "owner": "مصعب", "priority": null, "criticalPath": [], "list": "backlog", "after": "WBS-06", "dueUtc": "2027-01-14T09:00:00.000Z"},
+    {"id": "WBS-12", "name": "بيئة 3D تفاعلية (Three.js + WebGL/WebXR)", "week": "W5", "durationDays": 5, "owner": "محمد", "priority": null, "criticalPath": [2], "list": "backlog", "after": "WBS-01", "dueUtc": "2027-01-14T09:00:00.000Z"},
+    {"id": "WBS-13", "name": "نمذجة الألواح والسطح وخزان الماء في Blender", "week": "W5–W6", "durationDays": 7, "owner": "محمد", "priority": null, "criticalPath": [], "list": "backlog", "after": "WBS-12", "dueUtc": "2027-01-21T09:00:00.000Z"},
+    {"id": "WBS-14", "name": "تأثيرات الظل والإشعاع الشمسي", "week": "W6–W7", "durationDays": 5, "owner": "محمد", "priority": null, "criticalPath": [2], "list": "qa", "after": "WBS-13", "dueUtc": "2027-01-26T09:00:00.000Z"},
+    {"id": "WBS-15", "name": "التحكم في البيئة 3D/VR وتقييم المتدرب", "week": "W6–W7", "durationDays": 5, "owner": "محمد", "priority": null, "criticalPath": [], "list": "qa", "after": "WBS-12", "dueUtc": "2027-01-28T09:00:00.000Z", "result": "وضع وتحريك وتدوير الألواح على السطح وتلقي التقييم وتسجيل جلسة vr_sessions"},
+    {"id": "WBS-16", "name": "خوارزميات حساب الأحمال الشمسية", "week": "W5–W6", "durationDays": 5, "owner": "ياسر", "priority": null, "criticalPath": [], "list": "backlog", "after": "WBS-07", "dueUtc": "2027-01-21T09:00:00.000Z"},
+    {"id": "WBS-17", "name": "ربط الحاسبة بالواجهة", "week": "W6–W7", "durationDays": 3, "owner": "ياسر", "priority": null, "criticalPath": [], "list": "qa", "after": ["WBS-09", "WBS-16"], "dueUtc": "2027-01-26T09:00:00.000Z", "result": "مع خيار تحويل النتيجة لطلب عرض سعر"},
+    {"id": "WBS-18", "name": "إنهاء مسار السوق الإلكتروني (إرسال الطلب، العروض، القبول، التقييم)", "week": "W6–W7", "durationDays": 5, "owner": "مصعب", "priority": null, "criticalPath": [3], "list": "qa", "after": ["WBS-05", "WBS-06", "WBS-11"], "dueUtc": "2027-01-28T09:00:00.000Z", "result": "Milestone M2"},
+    {"id": "WBS-19", "name": "مقارنة عروض الأسعار والفلترة", "week": "W7–W8", "durationDays": 3, "owner": "مصعب", "priority": "Should Have", "criticalPath": [3], "list": "qa", "after": "WBS-18", "dueUtc": "2027-02-01T09:00:00.000Z"},
+    {"id": "WBS-20", "name": "التكامل الكامل Frontend + Backend", "week": "W7–W8", "durationDays": 5, "owner": "ياسر + مصعب", "priority": null, "criticalPath": [1], "list": "qa", "after": ["WBS-09", "WBS-05", "WBS-06", "WBS-07"], "dueUtc": "2027-02-04T09:00:00.000Z"},
+    {"id": "WBS-21", "name": "دمج 3D/VR في الواجهة", "week": "W7–W8", "durationDays": 5, "owner": "الفريق كامل (محمد + ياسر)", "priority": null, "criticalPath": [2], "list": "qa", "after": ["WBS-15", "WBS-09"], "dueUtc": "2027-02-04T09:00:00.000Z", "result": "Milestone M4"},
+    {"id": "WBS-22", "name": "اختبارات الجودة (QA)", "week": "W9", "durationDays": 5, "owner": "الفريق كامل", "priority": null, "criticalPath": [1], "list": "qa", "after": "WBS-20", "dueUtc": "2027-02-11T09:00:00.000Z", "result": "أقل من 5 أخطاء مفتوحة وتغطية اختبارات ≥ 80% (Milestone M5)"},
+    {"id": "WBS-23", "name": "اختبارات أداء 3D/VR", "week": "W9", "durationDays": 3, "owner": "محمد", "priority": null, "criticalPath": [2], "list": "qa", "after": "WBS-21", "dueUtc": "2027-02-10T09:00:00.000Z", "result": "60fps مع دقة محاكاة الظلال وتوافق WebXR ووضع 3D البديل"},
+    {"id": "FR-08", "name": "الفيديو الترويجي للمشروع", "week": "W9", "durationDays": null, "owner": "ياسر", "priority": "Must Have", "criticalPath": [], "list": "qa", "dueUtc": "2027-02-11T09:00:00.000Z", "result": "فيديو ترويجي قصير (2-3 دقائق) يشرح فكرة شَمْسِي وميزاته التقنية وأثره المجتمعي — After Effects + Illustrator + Photoshop"},
+    {"id": "WBS-24", "name": "اختبارات السوق وحسابات المستخدم", "week": "W9", "durationDays": 3, "owner": "مصعب", "priority": null, "criticalPath": [], "list": "qa", "after": "WBS-18", "dueUtc": "2027-02-10T09:00:00.000Z"},
+    {"id": "WBS-25", "name": "توثيق المشروع النهائي", "week": "W10", "durationDays": 4, "owner": "ياسر", "priority": null, "criticalPath": [1], "list": "qa", "after": "WBS-22", "dueUtc": "2027-02-16T09:00:00.000Z"},
+    {"id": "WBS-26", "name": "العرض النهائي واختبار القبول (UAT)", "week": "W10", "durationDays": 3, "owner": "الفريق كامل", "priority": null, "criticalPath": [], "list": "qa", "after": "WBS-25", "dueUtc": "2027-02-17T09:00:00.000Z"},
+    {"id": "WBS-27", "name": "إغلاق المشروع والتسليم للإشراف الأكاديمي", "week": "W10", "durationDays": 2, "owner": "الفريق كامل", "priority": null, "criticalPath": [1], "list": "qa", "after": "WBS-26", "dueUtc": "2027-02-18T09:00:00.000Z", "result": "تسليم الحزمة الكاملة (البنود الـ 8) ومناقشة المشروع وأرشفته (Milestone M6 — إنجاز 100%)"}
+  ],
+  "doneCards": [
+    {"name": "Deploy to Staging", "notes": "تجهيز البيئة، npm run build، النشر على Vercel/Netlify أو Docker، اختبار ما بعد النشر"},
+    {"name": "Security Audit (Final)", "notes": "OWASP ZAP، مراجعة إعدادات Firebase و Prisma، إخراج SHAMS_SECURITY_AUDIT.md"},
+    {"name": "VR Lab Unit Tests", "notes": "المسار المحمي /vr-lab، تفاعلات Three.js، الأداء"},
+    {"name": "Full QA Testing", "notes": "SHAMS_FULL_QA_AUDIT.md — 2026-12-16"},
+    {"name": "Device & Quote CRUD + API Tests", "notes": "CRUD مع اختبار الـ APIs عبر Postman/curl"}
+  ]
+}
