@@ -16,6 +16,7 @@ export default function DashboardPage() {
     email: "",
     role: "user",
     status: "active",
+    password: "",
   });
   const [newDevice, setNewDevice] = useState({
     name: "",
@@ -117,7 +118,7 @@ export default function DashboardPage() {
         status: String(payload.user.status).toLowerCase(),
       }, ...current]);
       setShowAddUser(false);
-      setNewUser({ name: "", email: "", role: "user", status: "active" });
+      setNewUser({ name: "", email: "", role: "user", status: "active", password: "" });
     } catch (error: any) {
       alert("فشل إضافة المستخدم: " + error.message);
     }

@@ -59,7 +59,8 @@ export const ModelName = {
   Quote: 'Quote',
   VRSession: 'VRSession',
   VisualIdentity: 'VisualIdentity',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  SolarDesign: 'SolarDesign'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -221,6 +222,24 @@ export const AuditLogScalarFieldEnum = {
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
+export const SolarDesignScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  scenario: 'scenario',
+  status: 'status',
+  currency: 'currency',
+  location: 'location',
+  loads: 'loads',
+  summary: 'summary',
+  costs: 'costs',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SolarDesignScalarFieldEnum = (typeof SolarDesignScalarFieldEnum)[keyof typeof SolarDesignScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -356,4 +375,14 @@ export const AuditLogOrderByRelevanceFieldEnum = {
 } as const
 
 export type AuditLogOrderByRelevanceFieldEnum = (typeof AuditLogOrderByRelevanceFieldEnum)[keyof typeof AuditLogOrderByRelevanceFieldEnum]
+
+
+export const SolarDesignOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  status: 'status'
+} as const
+
+export type SolarDesignOrderByRelevanceFieldEnum = (typeof SolarDesignOrderByRelevanceFieldEnum)[keyof typeof SolarDesignOrderByRelevanceFieldEnum]
 

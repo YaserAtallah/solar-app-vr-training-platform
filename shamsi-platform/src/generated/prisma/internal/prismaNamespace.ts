@@ -405,7 +405,8 @@ export const ModelName = {
   Quote: 'Quote',
   VRSession: 'VRSession',
   VisualIdentity: 'VisualIdentity',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  SolarDesign: 'SolarDesign'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "technicianProfile" | "device" | "solarCalculation" | "quoteRequest" | "quote" | "vRSession" | "visualIdentity" | "auditLog"
+    modelProps: "user" | "technicianProfile" | "device" | "solarCalculation" | "quoteRequest" | "quote" | "vRSession" | "visualIdentity" | "auditLog" | "solarDesign"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1019,6 +1020,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SolarDesign: {
+      payload: Prisma.$SolarDesignPayload<ExtArgs>
+      fields: Prisma.SolarDesignFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SolarDesignFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolarDesignPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SolarDesignFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolarDesignPayload>
+        }
+        findFirst: {
+          args: Prisma.SolarDesignFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolarDesignPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SolarDesignFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolarDesignPayload>
+        }
+        findMany: {
+          args: Prisma.SolarDesignFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolarDesignPayload>[]
+        }
+        create: {
+          args: Prisma.SolarDesignCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolarDesignPayload>
+        }
+        createMany: {
+          args: Prisma.SolarDesignCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SolarDesignDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolarDesignPayload>
+        }
+        update: {
+          args: Prisma.SolarDesignUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolarDesignPayload>
+        }
+        deleteMany: {
+          args: Prisma.SolarDesignDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SolarDesignUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SolarDesignUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolarDesignPayload>
+        }
+        aggregate: {
+          args: Prisma.SolarDesignAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSolarDesign>
+        }
+        groupBy: {
+          args: Prisma.SolarDesignGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SolarDesignGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SolarDesignCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SolarDesignCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1201,6 +1268,24 @@ export const AuditLogScalarFieldEnum = {
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
+export const SolarDesignScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  scenario: 'scenario',
+  status: 'status',
+  currency: 'currency',
+  location: 'location',
+  loads: 'loads',
+  summary: 'summary',
+  costs: 'costs',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SolarDesignScalarFieldEnum = (typeof SolarDesignScalarFieldEnum)[keyof typeof SolarDesignScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1338,6 +1423,16 @@ export const AuditLogOrderByRelevanceFieldEnum = {
 export type AuditLogOrderByRelevanceFieldEnum = (typeof AuditLogOrderByRelevanceFieldEnum)[keyof typeof AuditLogOrderByRelevanceFieldEnum]
 
 
+export const SolarDesignOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  status: 'status'
+} as const
+
+export type SolarDesignOrderByRelevanceFieldEnum = (typeof SolarDesignOrderByRelevanceFieldEnum)[keyof typeof SolarDesignOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -1425,6 +1520,13 @@ export type EnumQuoteRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'QuoteStatus'
  */
 export type EnumQuoteStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuoteStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'DesignScenario'
+ */
+export type EnumDesignScenarioFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DesignScenario'>
     
 
 /**
@@ -1587,6 +1689,7 @@ export type GlobalOmitConfig = {
   vRSession?: Prisma.VRSessionOmit
   visualIdentity?: Prisma.VisualIdentityOmit
   auditLog?: Prisma.AuditLogOmit
+  solarDesign?: Prisma.SolarDesignOmit
 }
 
 /* Types for Logging */

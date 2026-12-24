@@ -37,6 +37,15 @@ export const Currency = {
 export type Currency = (typeof Currency)[keyof typeof Currency]
 
 
+export const DesignScenario = {
+  ECONOMY: 'ECONOMY',
+  BALANCED: 'BALANCED',
+  HIGH_RELIABILITY: 'HIGH_RELIABILITY'
+} as const
+
+export type DesignScenario = (typeof DesignScenario)[keyof typeof DesignScenario]
+
+
 export const QuoteRequestStatus = {
   OPEN: 'OPEN',
   IN_PROGRESS: 'IN_PROGRESS',

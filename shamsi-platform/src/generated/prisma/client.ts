@@ -86,3 +86,8 @@ export type VisualIdentity = Prisma.VisualIdentityModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model SolarDesign
+ * 
+ */
+export type SolarDesign = Prisma.SolarDesignModel

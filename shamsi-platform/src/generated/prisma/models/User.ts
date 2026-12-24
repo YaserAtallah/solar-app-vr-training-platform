@@ -229,6 +229,7 @@ export type UserWhereInput = {
   receivedQuotes?: Prisma.QuoteListRelationFilter
   vrSessions?: Prisma.VRSessionListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  solarDesigns?: Prisma.SolarDesignListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -249,6 +250,7 @@ export type UserOrderByWithRelationInput = {
   receivedQuotes?: Prisma.QuoteOrderByRelationAggregateInput
   vrSessions?: Prisma.VRSessionOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  solarDesigns?: Prisma.SolarDesignOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -273,6 +275,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   receivedQuotes?: Prisma.QuoteListRelationFilter
   vrSessions?: Prisma.VRSessionListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  solarDesigns?: Prisma.SolarDesignListRelationFilter
 }, "id" | "firebaseUid" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -325,6 +328,7 @@ export type UserCreateInput = {
   receivedQuotes?: Prisma.QuoteCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -345,6 +349,7 @@ export type UserUncheckedCreateInput = {
   receivedQuotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -365,6 +370,7 @@ export type UserUpdateInput = {
   receivedQuotes?: Prisma.QuoteUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -385,6 +391,7 @@ export type UserUncheckedUpdateInput = {
   receivedQuotes?: Prisma.QuoteUncheckedUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -603,6 +610,20 @@ export type UserUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type UserCreateNestedOneWithoutSolarDesignsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSolarDesignsInput, Prisma.UserUncheckedCreateWithoutSolarDesignsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSolarDesignsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSolarDesignsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSolarDesignsInput, Prisma.UserUncheckedCreateWithoutSolarDesignsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSolarDesignsInput
+  upsert?: Prisma.UserUpsertWithoutSolarDesignsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSolarDesignsInput, Prisma.UserUpdateWithoutSolarDesignsInput>, Prisma.UserUncheckedUpdateWithoutSolarDesignsInput>
+}
+
 export type UserCreateWithoutTechnicianProfileInput = {
   id?: string
   firebaseUid?: string | null
@@ -620,6 +641,7 @@ export type UserCreateWithoutTechnicianProfileInput = {
   receivedQuotes?: Prisma.QuoteCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTechnicianProfileInput = {
@@ -639,6 +661,7 @@ export type UserUncheckedCreateWithoutTechnicianProfileInput = {
   receivedQuotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTechnicianProfileInput = {
@@ -674,6 +697,7 @@ export type UserUpdateWithoutTechnicianProfileInput = {
   receivedQuotes?: Prisma.QuoteUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTechnicianProfileInput = {
@@ -693,6 +717,7 @@ export type UserUncheckedUpdateWithoutTechnicianProfileInput = {
   receivedQuotes?: Prisma.QuoteUncheckedUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutDevicesInput = {
@@ -712,6 +737,7 @@ export type UserCreateWithoutDevicesInput = {
   receivedQuotes?: Prisma.QuoteCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDevicesInput = {
@@ -731,6 +757,7 @@ export type UserUncheckedCreateWithoutDevicesInput = {
   receivedQuotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDevicesInput = {
@@ -766,6 +793,7 @@ export type UserUpdateWithoutDevicesInput = {
   receivedQuotes?: Prisma.QuoteUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDevicesInput = {
@@ -785,6 +813,7 @@ export type UserUncheckedUpdateWithoutDevicesInput = {
   receivedQuotes?: Prisma.QuoteUncheckedUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSolarCalculationsInput = {
@@ -804,6 +833,7 @@ export type UserCreateWithoutSolarCalculationsInput = {
   receivedQuotes?: Prisma.QuoteCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSolarCalculationsInput = {
@@ -823,6 +853,7 @@ export type UserUncheckedCreateWithoutSolarCalculationsInput = {
   receivedQuotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSolarCalculationsInput = {
@@ -858,6 +889,7 @@ export type UserUpdateWithoutSolarCalculationsInput = {
   receivedQuotes?: Prisma.QuoteUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSolarCalculationsInput = {
@@ -877,6 +909,7 @@ export type UserUncheckedUpdateWithoutSolarCalculationsInput = {
   receivedQuotes?: Prisma.QuoteUncheckedUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutQuoteRequestsInput = {
@@ -896,6 +929,7 @@ export type UserCreateWithoutQuoteRequestsInput = {
   receivedQuotes?: Prisma.QuoteCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutQuoteRequestsInput = {
@@ -915,6 +949,7 @@ export type UserUncheckedCreateWithoutQuoteRequestsInput = {
   receivedQuotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutQuoteRequestsInput = {
@@ -950,6 +985,7 @@ export type UserUpdateWithoutQuoteRequestsInput = {
   receivedQuotes?: Prisma.QuoteUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuoteRequestsInput = {
@@ -969,6 +1005,7 @@ export type UserUncheckedUpdateWithoutQuoteRequestsInput = {
   receivedQuotes?: Prisma.QuoteUncheckedUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReceivedQuotesInput = {
@@ -988,6 +1025,7 @@ export type UserCreateWithoutReceivedQuotesInput = {
   quoteRequests?: Prisma.QuoteRequestCreateNestedManyWithoutUserInput
   vrSessions?: Prisma.VRSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReceivedQuotesInput = {
@@ -1007,6 +1045,7 @@ export type UserUncheckedCreateWithoutReceivedQuotesInput = {
   quoteRequests?: Prisma.QuoteRequestUncheckedCreateNestedManyWithoutUserInput
   vrSessions?: Prisma.VRSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReceivedQuotesInput = {
@@ -1042,6 +1081,7 @@ export type UserUpdateWithoutReceivedQuotesInput = {
   quoteRequests?: Prisma.QuoteRequestUpdateManyWithoutUserNestedInput
   vrSessions?: Prisma.VRSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedQuotesInput = {
@@ -1061,6 +1101,7 @@ export type UserUncheckedUpdateWithoutReceivedQuotesInput = {
   quoteRequests?: Prisma.QuoteRequestUncheckedUpdateManyWithoutUserNestedInput
   vrSessions?: Prisma.VRSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutVrSessionsInput = {
@@ -1080,6 +1121,7 @@ export type UserCreateWithoutVrSessionsInput = {
   quoteRequests?: Prisma.QuoteRequestCreateNestedManyWithoutUserInput
   receivedQuotes?: Prisma.QuoteCreateNestedManyWithoutTechnicianInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVrSessionsInput = {
@@ -1099,6 +1141,7 @@ export type UserUncheckedCreateWithoutVrSessionsInput = {
   quoteRequests?: Prisma.QuoteRequestUncheckedCreateNestedManyWithoutUserInput
   receivedQuotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutTechnicianInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  solarDesigns?: Prisma.SolarDesignUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVrSessionsInput = {
@@ -1134,6 +1177,7 @@ export type UserUpdateWithoutVrSessionsInput = {
   quoteRequests?: Prisma.QuoteRequestUpdateManyWithoutUserNestedInput
   receivedQuotes?: Prisma.QuoteUpdateManyWithoutTechnicianNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVrSessionsInput = {
@@ -1153,6 +1197,7 @@ export type UserUncheckedUpdateWithoutVrSessionsInput = {
   quoteRequests?: Prisma.QuoteRequestUncheckedUpdateManyWithoutUserNestedInput
   receivedQuotes?: Prisma.QuoteUncheckedUpdateManyWithoutTechnicianNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  solarDesigns?: Prisma.SolarDesignUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1172,6 +1217,7 @@ export type UserCreateWithoutAuditLogsInput = {
   quoteRequests?: Prisma.QuoteRequestCreateNestedManyWithoutUserInput
   receivedQuotes?: Prisma.QuoteCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionCreateNestedManyWithoutUserInput
+  solarDesigns?: Prisma.SolarDesignCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1191,6 +1237,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   quoteRequests?: Prisma.QuoteRequestUncheckedCreateNestedManyWithoutUserInput
   receivedQuotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutTechnicianInput
   vrSessions?: Prisma.VRSessionUncheckedCreateNestedManyWithoutUserInput
+  solarDesigns?: Prisma.SolarDesignUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1226,6 +1273,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   quoteRequests?: Prisma.QuoteRequestUpdateManyWithoutUserNestedInput
   receivedQuotes?: Prisma.QuoteUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUpdateManyWithoutUserNestedInput
+  solarDesigns?: Prisma.SolarDesignUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1245,6 +1293,103 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   quoteRequests?: Prisma.QuoteRequestUncheckedUpdateManyWithoutUserNestedInput
   receivedQuotes?: Prisma.QuoteUncheckedUpdateManyWithoutTechnicianNestedInput
   vrSessions?: Prisma.VRSessionUncheckedUpdateManyWithoutUserNestedInput
+  solarDesigns?: Prisma.SolarDesignUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSolarDesignsInput = {
+  id?: string
+  firebaseUid?: string | null
+  email: string
+  name: string
+  phone?: string | null
+  city?: string | null
+  role?: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  technicianProfile?: Prisma.TechnicianProfileCreateNestedOneWithoutUserInput
+  devices?: Prisma.DeviceCreateNestedManyWithoutCreatedByInput
+  solarCalculations?: Prisma.SolarCalculationCreateNestedManyWithoutUserInput
+  quoteRequests?: Prisma.QuoteRequestCreateNestedManyWithoutUserInput
+  receivedQuotes?: Prisma.QuoteCreateNestedManyWithoutTechnicianInput
+  vrSessions?: Prisma.VRSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutSolarDesignsInput = {
+  id?: string
+  firebaseUid?: string | null
+  email: string
+  name: string
+  phone?: string | null
+  city?: string | null
+  role?: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  technicianProfile?: Prisma.TechnicianProfileUncheckedCreateNestedOneWithoutUserInput
+  devices?: Prisma.DeviceUncheckedCreateNestedManyWithoutCreatedByInput
+  solarCalculations?: Prisma.SolarCalculationUncheckedCreateNestedManyWithoutUserInput
+  quoteRequests?: Prisma.QuoteRequestUncheckedCreateNestedManyWithoutUserInput
+  receivedQuotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutTechnicianInput
+  vrSessions?: Prisma.VRSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutSolarDesignsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSolarDesignsInput, Prisma.UserUncheckedCreateWithoutSolarDesignsInput>
+}
+
+export type UserUpsertWithoutSolarDesignsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSolarDesignsInput, Prisma.UserUncheckedUpdateWithoutSolarDesignsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSolarDesignsInput, Prisma.UserUncheckedCreateWithoutSolarDesignsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSolarDesignsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSolarDesignsInput, Prisma.UserUncheckedUpdateWithoutSolarDesignsInput>
+}
+
+export type UserUpdateWithoutSolarDesignsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicianProfile?: Prisma.TechnicianProfileUpdateOneWithoutUserNestedInput
+  devices?: Prisma.DeviceUpdateManyWithoutCreatedByNestedInput
+  solarCalculations?: Prisma.SolarCalculationUpdateManyWithoutUserNestedInput
+  quoteRequests?: Prisma.QuoteRequestUpdateManyWithoutUserNestedInput
+  receivedQuotes?: Prisma.QuoteUpdateManyWithoutTechnicianNestedInput
+  vrSessions?: Prisma.VRSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSolarDesignsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technicianProfile?: Prisma.TechnicianProfileUncheckedUpdateOneWithoutUserNestedInput
+  devices?: Prisma.DeviceUncheckedUpdateManyWithoutCreatedByNestedInput
+  solarCalculations?: Prisma.SolarCalculationUncheckedUpdateManyWithoutUserNestedInput
+  quoteRequests?: Prisma.QuoteRequestUncheckedUpdateManyWithoutUserNestedInput
+  receivedQuotes?: Prisma.QuoteUncheckedUpdateManyWithoutTechnicianNestedInput
+  vrSessions?: Prisma.VRSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 
@@ -1259,6 +1404,7 @@ export type UserCountOutputType = {
   receivedQuotes: number
   vrSessions: number
   auditLogs: number
+  solarDesigns: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1268,6 +1414,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   receivedQuotes?: boolean | UserCountOutputTypeCountReceivedQuotesArgs
   vrSessions?: boolean | UserCountOutputTypeCountVrSessionsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  solarDesigns?: boolean | UserCountOutputTypeCountSolarDesignsArgs
 }
 
 /**
@@ -1322,6 +1469,13 @@ export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.AuditLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSolarDesignsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SolarDesignWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1341,6 +1495,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   receivedQuotes?: boolean | Prisma.User$receivedQuotesArgs<ExtArgs>
   vrSessions?: boolean | Prisma.User$vrSessionsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  solarDesigns?: boolean | Prisma.User$solarDesignsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1368,6 +1523,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   receivedQuotes?: boolean | Prisma.User$receivedQuotesArgs<ExtArgs>
   vrSessions?: boolean | Prisma.User$vrSessionsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  solarDesigns?: boolean | Prisma.User$solarDesignsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1381,6 +1537,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     receivedQuotes: Prisma.$QuotePayload<ExtArgs>[]
     vrSessions: Prisma.$VRSessionPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    solarDesigns: Prisma.$SolarDesignPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1740,6 +1897,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   receivedQuotes<T extends Prisma.User$receivedQuotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedQuotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vrSessions<T extends Prisma.User$vrSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$vrSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VRSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  solarDesigns<T extends Prisma.User$solarDesignsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$solarDesignsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SolarDesignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2287,6 +2445,30 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.solarDesigns
+ */
+export type User$solarDesignsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SolarDesign
+   */
+  select?: Prisma.SolarDesignSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SolarDesign
+   */
+  omit?: Prisma.SolarDesignOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SolarDesignInclude<ExtArgs> | null
+  where?: Prisma.SolarDesignWhereInput
+  orderBy?: Prisma.SolarDesignOrderByWithRelationInput | Prisma.SolarDesignOrderByWithRelationInput[]
+  cursor?: Prisma.SolarDesignWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SolarDesignScalarFieldEnum | Prisma.SolarDesignScalarFieldEnum[]
 }
 
 /**

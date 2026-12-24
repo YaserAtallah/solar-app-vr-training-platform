@@ -416,6 +416,23 @@ export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>
 }
 
+export type EnumDesignScenarioFilter<$PrismaModel = never> = {
+  equals?: $Enums.DesignScenario | Prisma.EnumDesignScenarioFieldRefInput<$PrismaModel>
+  in?: $Enums.DesignScenario[]
+  notIn?: $Enums.DesignScenario[]
+  not?: Prisma.NestedEnumDesignScenarioFilter<$PrismaModel> | $Enums.DesignScenario
+}
+
+export type EnumDesignScenarioWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DesignScenario | Prisma.EnumDesignScenarioFieldRefInput<$PrismaModel>
+  in?: $Enums.DesignScenario[]
+  notIn?: $Enums.DesignScenario[]
+  not?: Prisma.NestedEnumDesignScenarioWithAggregatesFilter<$PrismaModel> | $Enums.DesignScenario
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDesignScenarioFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDesignScenarioFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[]
@@ -768,6 +785,23 @@ export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue
   gte?: runtime.InputJsonValue
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumDesignScenarioFilter<$PrismaModel = never> = {
+  equals?: $Enums.DesignScenario | Prisma.EnumDesignScenarioFieldRefInput<$PrismaModel>
+  in?: $Enums.DesignScenario[]
+  notIn?: $Enums.DesignScenario[]
+  not?: Prisma.NestedEnumDesignScenarioFilter<$PrismaModel> | $Enums.DesignScenario
+}
+
+export type NestedEnumDesignScenarioWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DesignScenario | Prisma.EnumDesignScenarioFieldRefInput<$PrismaModel>
+  in?: $Enums.DesignScenario[]
+  notIn?: $Enums.DesignScenario[]
+  not?: Prisma.NestedEnumDesignScenarioWithAggregatesFilter<$PrismaModel> | $Enums.DesignScenario
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDesignScenarioFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDesignScenarioFilter<$PrismaModel>
 }
 
 

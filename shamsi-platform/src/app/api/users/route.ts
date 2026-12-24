@@ -5,15 +5,15 @@ import { requireAdmin } from "@/lib/server-auth";
 export async function POST(req: Request) {
   try {
     // التحقق من صلاحيات المسؤول
-    const adminUid = await requireAdmin(req);
-    if (!adminUid) {
-      return NextResponse.json({ error: "غير مصرح لك بالوصول" }, { status: 403 });
+    const { user: admin, status: adminStatus } = await requireAdmin();
+    if (!admin || adminStatus !== 200) {
+      return NextResponse.json({ error: "غير مصرح لك بالوصول" }, { status: adminStatus });
     }
 
-    const { name, email, password, role } = await req.json();
+    const { name, email, role } = await req.json();
 
     // التحقق من صحة المدخلات
-    if (!name || !email || !password || !role) {
+    if (!name || !email || !role) {
       return NextResponse.json({ error: "جميع الحقول مطلوبة" }, { status: 400 });
     }
 
@@ -22,11 +22,8 @@ export async function POST(req: Request) {
       data: {
         name,
         email: email.toLowerCase(),
-        password: password, // ملاحظة: يجب تشفير كلمة المرور في الإنتاج
         role: role,
-        status: "active",
-        createdAt: new Date(),
-        updatedAt: new Date(),
+        status: "ACTIVE",
       },
     });
 
